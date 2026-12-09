@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeFit Feature Guide</title>
+<meta name="claude:search" content="Feature documentation for the HomeFit home workout app: each of 25 proposed new screens shown as a phone design beside its details. For every screen it explains what the user sees, the benefits for users, why it attracts and keeps users, the benefit for the business, where it lives in the app, proof and what to measure. Like a product spec book or feature catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly product guide for a client, plain words, every claim backed
+   IDEA: a spec book: each page is one screen of today's HomeFit with its story beside it
+   PICTURE: the real new screen in a phone frame, the details as labelled panels next to it
+   COLOUR and TYPE: HomeFit's own white, orange #F97316, grey cards, Roboto like the app
+   LAYOUT: cover with phones and totals, section links, then one screen per section, phone left */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111214);--card:light-dark(#EEF0F6,#1C1E22);--sel:light-dark(#FFEADB,#3A2414);--ink:light-dark(#111214,#F3F4F6);--ink2:light-dark(#636872,#A3A8B2);--rule:light-dark(#E3E6EE,#2A2D33);--or:#F97316;--ord:light-dark(#C2410C,#FF8A4C);--frame:light-dark(#16140F,#45403A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:900}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:15px;font-weight:700}
+p{margin:0}ul{margin:0;padding-left:18px}li+li{margin-top:4px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glow{background:radial-gradient(90% 60% at 50% -10%,light-dark(#FFE3CC,#3A2212),transparent 70%)}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.lead{font-size:18px;color:var(--ink2);margin-top:14px;max-width:52ch}
+.totals{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.tot{background:var(--card);border-radius:18px;padding:14px 18px}
+.tot b{display:block;font-size:34px;font-weight:900;color:var(--or);line-height:1}.tot span{font-size:13px;color:var(--ink2)}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-top:10px}
+.fan .phone{width:min(31%,200px)}.fan .phone:nth-child(2){width:min(36%,232px)}
+.phone{display:block;border:0;padding:7px;background:var(--frame);border-radius:30px;box-shadow:0 18px 40px rgba(17,18,20,.18);cursor:zoom-in}
+.phone img{display:block;width:100%;aspect-ratio:360/790;object-fit:cover;object-position:top;border-radius:23px;background:#fff}
+.read{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:28px;font-size:14px;color:var(--ink2)}
+.read b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.scroll{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%}
+.scroll a,.chip{flex:none;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--card);border:0;cursor:pointer;font-family:inherit;min-height:40px}
+.scroll a:hover,.chip:hover{color:var(--ord)}
+.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.find{font:16px Roboto,sans-serif;padding:9px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);min-height:40px;width:200px}
+.find:focus-visible,.chip:focus-visible,.scroll a:focus-visible,.phone:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.theme{scroll-margin-top:70px}
+.theme>.wrap>header{padding:8px 0 4px}.theme>.wrap>header p{color:var(--ink2);margin-top:6px}
+.feat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:34px 0;border-top:1px solid var(--rule);scroll-margin-top:70px}
+.feat:first-of-type{border-top:0}
+.feat .phone{position:sticky;top:84px;align-self:start}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card)}
+.tag.p1{background:var(--or);color:#fff}.tag.p2{background:var(--sel);color:var(--ord)}.tag.n{background:var(--ink);color:var(--bg)}
+.sees{font-size:18px;margin-top:10px;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.box{background:var(--card);border-radius:18px;padding:16px;font-size:15px}
+.box h3{margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.box.hot{background:var(--sel);box-shadow:inset 0 0 0 1.5px var(--or)}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;display:inline-grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.path div{padding:14px 16px;font-size:14px}.path div+div{border-left:1px solid var(--rule)}
+.k{display:block;font-size:12px;font-weight:700;color:var(--ord);margin-bottom:4px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.foot b{color:var(--ink)}
+.empty{padding:40px 0;color:var(--ink2);display:none}
+.end{background:var(--ink);color:var(--bg)}
+.end p{color:light-dark(#C9CCD3,#4A4E57);margin-top:8px;max-width:70ch}
+dialog{border:0;padding:0;background:transparent;max-width:min(420px,92vw)}dialog::backdrop{background:rgba(10,10,12,.75)}
+dialog .phone{cursor:default}
+.close{position:absolute;top:-6px;right:-6px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:900px){.cover{grid-template-columns:1fr}.trio,.foot{grid-template-columns:1fr}.path{grid-template-columns:1fr}.path div+div{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:700px){.bar{position:static}.feat{grid-template-columns:1fr}.feat .phone{position:static;width:min(240px,70%);margin:0 auto}.find{width:100%}}
+@media(prefers-reduced-motion:no-preference){.phone{transition:transform .18s}.feat .phone:hover,.fan .phone:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<section class="band glow"><div class="wrap cover">
+  <div>
+    <p style="font-weight:700;color:var(--ord);margin-bottom:12px">HomeFit · feature guide · 8 Dec 2026 · design proposal</p>
+    <h1>25 new screens, and why each one brings users back</h1>
+    <p class="lead">Each section shows one new screen, drawn in today’s HomeFit style. Beside it: what the user sees, how it helps them, why it attracts and keeps users, what it does for the business, and where it fits in the app.</p>
+    <div class="totals">
+      <div class="tot"><b>25</b><span>new screens</span></div>
+      <div class="tot"><b id="tP1">15</b><span>P1 · build first</span></div>
+      <div class="tot"><b id="tFree">–</b><span>free for every user</span></div>
+      <div class="tot"><b>5</b><span>groups by user need</span></div>
+    </div>
+  </div>
+  <div class="fan">
+    <button class="phone" type="button" data-n="1"><img src="img/n1.jpg" alt="Streak freeze screen"></button>
+    <button class="phone" type="button" data-n="3"><img src="img/n3.jpg" alt="Lock Screen workout timer"></button>
+    <button class="phone" type="button" data-n="22"><img src="img/n22.jpg" alt="New Year challenge screen"></button>
+  </div>
+</div>
+<div class="wrap read"><b>How to read each section.</b> The orange panel, <b>Why it attracts users</b>, is the hook: the reason a person opens the app again. <b>Proof</b> is public evidence we checked; where none exists we say so. <b>Measure</b> is the number that tells us it worked. Tap any phone to see it larger.</div>
+</section>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <div class="scroll" id="links"></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap" id="chips">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="P1" aria-pressed="false">P1</button>
+    <button class="chip" type="button" data-f="pro" aria-pressed="false">Has PRO</button>
+  </div>
+  <input class="find" id="find" type="search" placeholder="Search features" aria-label="Search features">
+</div></nav>
+
+<main id="doc"></main>
+<p class="empty band" id="empty">No feature matches. Clear the search or pick All.</p>
+
+<section class="band end"><div class="wrap">
+  <h2>What this adds up to</h2>
+  <p>P1 screens fix the complaints users already write in reviews and make HomeFit visible every day outside the app. P2 screens give clear reasons to pay. Launch screens (N22–N25) use January, the App Store and good timing to bring in and win back users. No code has changed: these are designs for review. Dev days are estimates for one iOS developer.</p>
+</div></section>
+
+<dialog id="lb" aria-label="Screen preview"><div style="position:relative"><button class="close" type="button" aria-label="Close">×</button><div class="phone"><img id="lbImg" alt=""></div></div></dialog>
+
+<script>
+{
+const S={"1": {"t": "Streak freeze", "plan": "Free · Premium gets more", "p": "P1", "days": 8, "what": "Counts the weeks you keep training. If you miss, a freeze saves your streak, or a short 7-minute session repairs it.", "ev": "Duolingo: allowing 2 freezes brought back about 200K more daily users.", "like": "Duolingo, Runna", "w": "Workout Complete › Week Streak pop-up", "h": "Appears by itself after a workout, when a week was missed.", "c": "Today the pop-up only shows the number. Now it also says a freeze saved the streak, and offers a 7-minute workout.", "dev": "Uses the weekly streak that already exists. Free: 1 freeze a month, Premium: 3. Never sell freezes."}, "2": {"t": "Badges", "plan": "Free", "p": "P2", "days": 4, "what": "Badges for real milestones: first week, 25 sessions, 1,000 squats, first record.", "ev": "Gamification adds about 1,600 steps a day in studies; effect fades without streaks.", "like": "Apple Fitness, Strava", "w": "Report tab › new “Badges” section", "h": "Scroll down in the Report tab, below BMI.", "c": "New section. Locked badges are faded; earned ones are orange.", "dev": "Badges come only from finished workouts saved in workout history."}, "3": {"t": "Lock Screen timer", "plan": "Free", "p": "P1", "days": 7, "what": "The workout timer stays on the Lock Screen with Pause and Skip, so users can follow along without unlocking.", "ev": "Apps with Live Activities: +23.7% 30-day retention (correlation).", "like": "Apple Workout, Strava", "w": "iPhone Lock Screen & Dynamic Island", "h": "Shows by itself when a workout starts and the phone is locked.", "c": "Today the workout pauses when the phone locks. It must keep running for this to work.", "dev": "Needs iOS 16.1+; Pause/Next buttons need iOS 17. First make workouts keep running in the background."}, "4": {"t": "Widgets", "plan": "Free", "p": "P1", "days": 7, "what": "Widgets show the streak, this week's progress and today's workout with a Start button.", "ev": "Widget users had 25% better retention (Android case study).", "like": "Streaks, Gentler Streak", "w": "iPhone Home Screen & Lock Screen", "h": "User adds the widget; a “Show me” card in the app explains how.", "c": "New. Shows the week streak, this week’s days and today’s workout with Start.", "dev": "iOS cannot add widgets for the user. Needs shared app data (App Group)."}, "5": {"t": "Connect Apple Health", "plan": "Free", "p": "P1", "days": 8, "what": "Saves HomeFit workouts to Apple Health so they count toward Activity rings, and reads weight, steps and heart rate.", "ev": "Standard in top apps; iOS 26 adds live workouts on iPhone.", "like": "Fitbod, Leap", "w": "Pop-up, same style as the notification pop-up", "h": "Shown once after the first finished workout; also in Settings.", "c": "New. Says exactly what HomeFit saves and reads before Apple’s own permission screen.", "dev": "Weight from Health updates BMI in Report. Health data must never go to AdMob or Firebase."}, "6": {"t": "AI coach", "plan": "Premium (PRO)", "p": "P2", "days": 15, "what": "Type 'my knee hurts, 20 minutes, quiet' and HomeFit builds a matching workout from its own exercise library.", "ev": "AI features drive most revenue growth in fitness apps; Apple's on-device model is free to run.", "like": "Fitbod, SmartGym, Peloton IQ", "w": "Training tab › “Describe your workout” card", "h": "Tap the card at the top of the Training tab.", "c": "New. User types what they want; a workout is built from HomeFit’s own exercises.", "dev": "Needs iPhone 15 Pro or newer with iOS 26. Other phones use today’s plan engine."}, "7": {"t": "Weekly recap", "plan": "Free · coach note PRO", "p": "P2", "days": 5, "what": "Every Sunday: sessions, minutes, new records and what changes next week.", "ev": "Used by Strava, WHOOP and Fitbod.", "like": "Strava, WHOOP", "w": "Report tab › “Your week” card", "h": "Sunday notification opens it, or tap the card in Report.", "c": "New. Workouts, minutes, day bars, new record, and a coach note for PRO.", "dev": "Built from workout history. Share button uses the N13 card."}, "8": {"t": "Rate each exercise", "plan": "Free", "p": "P1", "days": 6, "what": "After each move, one tap: Easy, Ideal or Hard. The next sessions adjust.", "ev": "Gravl's progression is built on this.", "like": "Gravl", "w": "Workout player, after each exercise", "h": "Shows during the rest screen; one tap or Skip.", "c": "Today “How was your workout?” asks once at the end. Now a quick tap per exercise, with the same Too Easy / Perfect / Too Hard.", "dev": "Answers adjust the next workouts through the existing recommendation service."}, "9": {"t": "Find a Better Fit + never show", "plan": "Free", "p": "P1", "days": 4, "what": "Swap a move for a similar one, skip it once, or never see it again.", "ev": "Leap users ask for a way to remove exercises for good.", "like": "Freeletics, Fitbod", "w": "Workout player › swap button", "h": "Tap the swap button on any exercise (same as today).", "c": "Today a swap is permanent. Adds “Only today”, “Hurts my wrist” and “Never show this exercise”.", "dev": "Undo is in Settings › Hidden Exercises (N18)."}, "10": {"t": "Go easy on (joints)", "plan": "Free", "p": "P1", "days": 8, "what": "Mark sore wrists, knees or back; the app hides risky moves and adds gentler ones. Quiet mode: no jumping.", "ev": "Users complain about wrist strain from push-up variations.", "like": "Gravl, Seven", "w": "Profile tab › new “Go easy on” card", "h": "Profile tab, under Target Areas; also asked in onboarding.", "c": "Onboarding already asks about wrists and shoulders but plans ignore it. Now plans hide risky moves.", "dev": "Not medical advice; show the note. Quiet mode = no jumping."}, "11": {"t": "How much time today?", "plan": "Free", "p": "P1", "days": 7, "what": "'I have 20 minutes' means the workout really ends in 20 minutes, rests included.", "ev": "Users complain sessions run longer than chosen.", "like": "Nike Training Club", "w": "Plan Detail › sheet before Start", "h": "Tap Start on any plan.", "c": "Today plan times are typed by hand and can be wrong. Now the real time is calculated, rests included.", "dev": "Choosing 10 or 20 minutes keeps the key moves and drops extra sets."}, "12": {"t": "Smart notifications", "plan": "Free", "p": "P1", "days": 4, "what": "Messages only when it matters: streak at risk, plan ready, welcome back. At most one a day.", "ev": "Event-based messages beat daily blasts.", "like": "Duolingo, Runna", "w": "iPhone notifications", "h": "Sent only when something happens.", "c": "Today there is one daily 9:00 “Time to Move!” reminder. Now: streak at risk, plan day ready, welcome back.", "dev": "Max 1 a day, quiet hours. Promotions need a separate opt-in (Apple rule)."}, "13": {"t": "Share card", "plan": "Free", "p": "P2", "days": 3, "what": "A good-looking image after a workout to share on Instagram or WhatsApp.", "ev": "Standard in Strava and Nike Run Club.", "like": "Strava", "w": "Workout Complete › Share", "h": "Tap Share after a workout.", "c": "New. A good-looking image with minutes, week streak and a record.", "dev": "No personal data on the card by default."}, "14": {"t": "Siri & Control Centre", "plan": "Free", "p": "P2", "days": 5, "what": "'Hey Siri, start my HomeFit workout', a Control Centre button and exercises in Spotlight.", "ev": "One Apple feature powers Siri, widgets and controls together.", "like": "Apple Fitness", "w": "Siri, Control Centre, Action button, Spotlight", "h": "User says “Hey Siri, start my HomeFit workout” or taps the control.", "c": "New. Starts today’s workout without opening the app.", "dev": "Control Centre button needs iOS 18."}, "15": {"t": "Steps & water", "plan": "Free", "p": "P1", "days": 6, "what": "A daily step ring from Apple Health and a simple water counter.", "ev": "Step apps have the best 30-day retention in the category.", "like": "Sweatcoin, WeWard", "w": "Training tab › “Today’s habits” cards", "h": "Top of the Training tab, above the training categories.", "c": "New. Step ring from Apple Health and a water counter.", "dev": "Built together with N5 Apple Health."}, "16": {"t": "Apple Watch", "plan": "Premium (PRO)", "p": "P2", "days": 6, "what": "Send today's workout to the Apple Watch with heart rate and wrist taps.", "ev": "No public data yet; we will measure Watch share first.", "like": "Strong, Fitbod", "w": "Plan Detail › “Send to Apple Watch”", "h": "Tap the button on a plan.", "c": "New. Sends today’s workout to the Watch with heart rate.", "dev": "Start with Apple’s WorkoutKit; a full Watch app only if many users wear one."}, "17": {"t": "Honest paywall", "plan": "—", "p": "P1", "days": 12, "what": "'Your plan is ready' preview, then a clear paywall with two plans, a trial timeline and easy-cancel information.", "ev": "Most trials start on day one; 2-plan paywalls are most common.", "like": "BetterMe (funnel), Fitbod", "w": "Premium screen (refresh of today’s)", "h": "Same places as today, plus end of onboarding.", "c": "Keeps today’s Premium artwork. Adds “Your plan is ready”, a trial timeline and a clear price.", "dev": "Apple rejects trial on/off switches. The price billed must be the biggest price shown."}, "18": {"t": "Hidden Exercises", "plan": "Free", "p": "P1", "days": 4, "what": "Swap a move for a similar one, skip it once, or never see it again.", "ev": "Leap users ask for a way to remove exercises for good.", "like": "Freeletics, Fitbod", "w": "Profile › Settings › Hidden Exercises", "h": "New row in Settings.", "c": "New list of hidden moves with a Show button.", "dev": "The undo for N9 “Never show”."}, "19": {"t": "Equipment per place", "plan": "Free", "p": "P2", "days": 9, "what": "Set your equipment per place (home, hotel, gym); the same plan adapts.", "ev": "Freeletics 'Workout Spaces'.", "like": "Freeletics", "w": "Profile tab › “My equipment” card", "h": "Profile tab; also a quick switch before Start.", "c": "New. Home / Hotel / Park, each with its own equipment.", "dev": "Bands and mats need new exercises and animations."}, "20": {"t": "10-minute Comeback", "plan": "Free · full packs PRO", "p": "P2", "days": 9, "what": "Short programs for rest days, desk posture and restarting after a break.", "ev": "Leap and Apple Fitness+ added these in 2025–2026.", "like": "Leap, Apple Fitness+", "w": "Training tab › new category card", "h": "A new card among the training categories.", "c": "New program built from today’s exercise library.", "dev": "Push it in January to people who stopped."}, "21": {"t": "My Bests", "plan": "Free · photos PRO", "p": "P2", "days": 10, "what": "A clear 'my best' page: most reps, longest plank, total minutes, and private progress photos.", "ev": "Fitbod users complain there is no clear personal-records view.", "like": "Gravl, Fitbod", "w": "Report tab › “My Bests” section", "h": "Report tab, below the weekly recap.", "c": "New. Best reps, longest plank, total time, best week, private photos.", "dev": "Photos stay on the phone and are never uploaded."}, "22": {"t": "New Year challenge", "plan": "Free", "p": "P1", "days": 3, "what": "A 4-week, 10-minutes-a-day event from 1 January, shown on the App Store as an In-App Event.", "ev": "Leap is running an In-App Event right now (checked 8 Dec).", "like": "Leap, Apple Fitness", "w": "Training tab › event banner at the top", "h": "Banner on the Training tab from 18 Dec; App Store event too.", "c": "New. 4 weeks, 3 workouts a week, 10 minutes each.", "dev": "App Store event: approve by ~15 Dec, can show from 18 Dec, runs 1–28 Jan."}, "23": {"t": "Day 4–7 PRO offer", "plan": "—", "p": "P1", "days": 2, "what": "After a few workouts in the first week, show progress and a calm Premium offer with the yearly plan first.", "ev": "Adapty Health & Fitness benchmarks, March 2026.", "like": "Adapty data", "w": "Pop-up after a workout on days 4–7", "h": "Once, after the 3rd workout in the first week.", "c": "New. Shows progress, then a calm PRO offer with the yearly plan.", "dev": "Users mostly buy on day 0 or days 4–7. No offers on days 1–3."}, "24": {"t": "Win-back offer", "plan": "—", "p": "P2", "days": 2, "what": "People who cancelled see a returning-member price. Apple already shows it on the App Store page and inside the app with no extra code.", "ev": "Apple supports win-back offers from iOS 18.", "like": "Apple App Store", "w": "Premium screen for people who cancelled", "h": "When a past subscriber opens the app.", "c": "New. Their saved progress and a returning-member price.", "dev": "Apple can show this automatically; set it up in App Store Connect first."}, "25": {"t": "Rating moment", "plan": "Free", "p": "P1", "days": 1, "what": "Apple’s own rating window after the 2nd or 3rd finished workout, never mid-workout or after an ad.", "ev": "Leap: 4.9 stars from 132K ratings; Apple allows 3 prompts a year.", "like": "Leap", "w": "After the Week Streak pop-up", "h": "After the 2nd or 3rd finished workout.", "c": "Today “Rate Us” is only in Settings. Now Apple’s rating window shows at a happy moment.", "dev": "Max 3 times a year. Never during a workout, after an ad or on the paywall."}};
+const X={
+1:{b:["One missed week no longer wipes out months of effort","A 7-minute workout keeps the streak alive on a busy week"],a:"People work harder to keep a streak than to start one. A freeze takes away the guilt that makes people quit after one bad week, so they come back instead of giving up.",z:"More users return week after week. Premium gets 3 freezes instead of 1, a gentle reason to upgrade.",m:"Users on a 4+ week streak; D14 and D30 retention"},
+2:{b:["Visible proof of progress","Small wins in the very first weeks"],a:"The next badge is always just ahead (25 workouts, 1,000 squats), so there is always a reason to do one more workout.",z:"Better early retention and moments worth sharing.",m:"Badges unlocked; D30 retention of badge earners"},
+3:{b:["See the time left and the next move without unlocking","Pause or skip from the Lock Screen"],a:"HomeFit stays on screen for the whole workout. It feels like a polished, Apple-native app, and users never lose their place.",z:"More finished workouts and stronger retention.",m:"Workout completion rate; Live Activity use"},
+4:{b:["Week streak and today’s workout on the Home Screen","Start a workout in one tap"],a:"Every time the phone is unlocked the streak is there, a quiet reminder that needs no notification.",z:"More daily opens and more workouts started.",m:"Workouts started from the widget; workouts per week"},
+5:{b:["Workouts count toward Apple Activity rings","Weight updates BMI in Report by itself"],a:"People who live in Apple Health expect every fitness app to connect. It makes HomeFit part of their daily health routine.",z:"Trust and a standard App Store expectation. It also powers Steps (N15) and Apple Watch (N16).",m:"Share of users who connect; D30 of connected users"},
+6:{b:["A workout for exactly today: sore knee, 20 minutes, quiet","No browsing through plans"],a:"It feels personal and new: a clear ‘wow’ moment people show to friends.",z:"The strongest reason to choose PRO.",m:"Trial starts from the AI screen; AI workouts started"},
+7:{b:["The whole week at a glance","Know what changes next week"],a:"A Sunday ritual: a small reward plus a plan for next week brings people back on Monday.",z:"Higher weekly return. The PRO coach note is a preview of Premium.",m:"Recaps opened; Monday opens"},
+8:{b:["Workouts get easier or harder to match the user","One tap, or skip"],a:"The app clearly listens. The plan feels made for them, not for everyone.",z:"Better plans and fewer people quitting after a too-hard session.",m:"Exercises rated; workout completion rate"},
+9:{b:["Swap a move just for today","Hide a move forever"],a:"It removes the top frustration in rival apps’ reviews: no more painful or disliked moves.",z:"Fewer 1-star reviews and better-fitting plans.",m:"Swaps and hides; review topics"},
+10:{b:["Plans avoid moves that hurt sore wrists or knees","Quiet mode with no jumping, for flats"],a:"People with aches feel safe to start: a group other apps lose in week one.",z:"More trust, fewer complaints and refunds.",m:"Users with joint settings; their completion rate"},
+11:{b:["20 minutes really means 20, rests included","Pick the time before Start"],a:"Honest timing builds trust, and short options fit busy days.",z:"More finished sessions; fixes a known complaint.",m:"Planned versus real minutes"},
+12:{b:["Only messages that matter to them","At most one a day, with quiet hours"],a:"A message about their own streak gets opened; a generic daily reminder gets ignored.",z:"Brings people back without people turning notifications off.",m:"Open rate; opt-out rate; D7 retention"},
+13:{b:["A proud moment ready to share","Story or square format"],a:"Friends see real results from a real person: the most believable advert.",z:"Free installs through word of mouth.",m:"Shares per 100 workouts"},
+14:{b:["Start without opening the app","Siri, Control Centre, Action button and Spotlight"],a:"The less effort it takes to start, the more often people start.",z:"More daily starts; built on the same code as widgets.",m:"Workouts started from Siri and controls"},
+15:{b:["Daily habits on rest days too","Step ring from Apple Health and a water counter"],a:"A reason to open HomeFit every day, not only on workout days.",z:"More daily opens and better long-term retention.",m:"Daily opens on rest days"},
+16:{b:["Workout on the wrist with heart rate","Saves to Apple Health"],a:"Watch owners want their workouts on the Watch; it feels complete.",z:"Premium value for Watch owners.",m:"Workouts sent to Watch; PRO conversion of Watch owners"},
+17:{b:["See your plan before paying","Clear price, trial timeline, easy cancel"],a:"Honesty sells: a clear ‘we remind you on Day 5’ makes people comfortable starting a trial.",z:"More trials, fewer refunds, and follows Apple’s rules.",m:"Trial start rate; trial-to-paid; refund rate"},
+18:{b:["Bring back any hidden move","Full control over the plan"],a:"Users dare to hide moves because undo is easy.",z:"Makes N9 safe; fewer support questions.",m:"Moves shown again"},
+19:{b:["Same plan at home, in a hotel or a park","Uses only the equipment they have"],a:"Travel no longer breaks the routine.",z:"Keeps people training while away.",m:"Place switches; workouts away from home"},
+20:{b:["An easy restart after a break","10 minutes, 3 times a week"],a:"Lapsed users get a no-pressure way back, perfect for January.",z:"Wins back users who stopped.",m:"Comeback starts and finishes"},
+21:{b:["All records in one place","Private progress photos"],a:"Seeing a new record is one of the strongest reasons to keep going.",z:"Better retention; photo history is PRO.",m:"Records viewed; D30 retention"},
+22:{b:["A simple 4-week challenge","10 minutes a day"],a:"It rides the biggest fitness month of the year, and the App Store event brings new users from search.",z:"January installs and App Store visibility.",m:"Event page views; joins; finishers"},
+23:{b:["The offer comes after they see their own progress","Calm and easy to skip"],a:"It asks at the moment the habit is forming, not on day one.",z:"More Premium sales at the right time.",m:"Offer conversion; trial-to-paid"},
+24:{b:["Their progress is kept","A returning-member price"],a:"Their own history is the pitch: 31 workouts are worth coming back to.",z:"Bringing back past payers costs less than finding new ones.",m:"Win-back offers redeemed"},
+25:{b:["Asked only after a good workout","Never interrupts a workout"],a:"People asked at a happy moment leave better ratings.",z:"More and better ratings lift ranking and installs.",m:"Number of ratings; average stars"}};
+const T=[
+ {id:"habits",t:"Keep people coming back",d:"Habits without guilt",n:[1,12,7,2,20,13]},
+ {id:"fit",t:"Fits each body",d:"Control over every workout",n:[9,10,11,8,19,18]},
+ {id:"apple",t:"Lives on the iPhone & Watch",d:"Visible outside the app",n:[3,4,5,15,14,16]},
+ {id:"premium",t:"Worth paying for",d:"Clear, honest Premium",n:[17,6,21]},
+ {id:"launch",t:"Launch & growth",d:"January, the App Store and good timing",n:[22,23,24,25]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pro=n=>/PRO|Premium/.test(S[n].plan);
+const free=n=>!pro(n)&&S[n].plan!=="—";
+document.getElementById('tP1').textContent=Object.keys(S).filter(n=>S[n].p==="P1").length;
+document.getElementById('tFree').textContent=Object.keys(S).filter(n=>/^Free/.test(S[n].plan)).length;
+document.getElementById('links').innerHTML=T.map(t=>`<a href="#${t.id}">${esc(t.t)}</a>`).join('');
+const card=n=>{const s=S[n],x=X[n];return `<article class="feat" id="n${n}" data-n="${n}">
+<button class="phone" type="button" data-n="${n}" aria-label="Open the ${esc(s.t)} screen larger"><img src="img/n${n}.jpg" alt="${esc(s.t)} screen" loading="eager"></button>
+<div><div class="tags"><span class="tag n">N${n}</span><span class="tag ${s.p.toLowerCase()}">${s.p}</span><span class="tag">${esc(s.plan==="—"?"Business screen":s.plan)}</span><span class="tag">~${s.days} dev days</span></div>
+<h2>${esc(s.t)}</h2><p class="sees">${esc(s.what)}</p>
+<div class="trio"><div class="box"><h3><span class="dot">1</span>Benefit for users</h3><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+<div class="box hot"><h3><span class="dot">2</span>Why it attracts users</h3><p>${esc(x.a)}</p></div>
+<div class="box"><h3><span class="dot">3</span>Benefit for HomeFit</h3><p>${esc(x.z)}</p></div></div>
+<div class="path"><div><span class="k">Where in the app</span>${esc(s.w)}</div><div><span class="k">How users get there</span>${esc(s.h)}</div><div><span class="k">What changes from today</span>${esc(s.c)}</div></div>
+<div class="foot"><p><b>Proof:</b> ${esc(s.ev)}</p><p><b>Measure:</b> ${esc(x.m)}</p><p><b>Like:</b> ${esc(s.like)} · <b>Dev note:</b> ${esc(s.dev)}</p></div></div></article>`};
+document.getElementById('doc').innerHTML=T.map(t=>`<section class="band theme" id="${t.id}"><div class="wrap"><header><h2>${esc(t.t)}</h2><p>${esc(t.d)} · ${t.n.length} screens</p></header>${t.n.map(card).join('')}</div></section>`).join('');
+let mode="all";
+const apply=()=>{const q=document.getElementById('find').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.feat').forEach(a=>{const n=+a.dataset.n,s=S[n];const okM=mode==="all"||(mode==="P1"&&s.p==="P1")||(mode==="pro"&&pro(n));const okQ=!q||a.textContent.toLowerCase().includes(q);a.hidden=!(okM&&okQ);if(!a.hidden)shown++;});
+ document.querySelectorAll('.theme').forEach(t=>t.hidden=!t.querySelector('.feat:not([hidden])'));
+ document.getElementById('empty').style.display=shown?'none':'block';};
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;mode=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();});
+document.getElementById('find').addEventListener('input',apply);
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const b=e.target.closest('button.phone[data-n]');if(b){const n=b.dataset.n;const i=document.getElementById('lbImg');i.src=`img/n${n}.jpg`;i.alt=S[n].t+' screen';lb.showModal();return;}
+ if(e.target.closest('.close')||e.target===lb)lb.close();});
+}
+</script>
+</body>
+</html>
